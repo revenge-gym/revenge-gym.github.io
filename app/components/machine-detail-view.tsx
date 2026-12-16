@@ -1,5 +1,6 @@
 "use client";
 
+import HoistRocItLab from "@/app/components/hoist-roc-it-lab";
 import SiteImage from "@/app/components/site-image";
 import LegalIdentity from "@/app/components/legal-identity";
 import NelloCredit from "@/app/components/nello-credit";
@@ -9,6 +10,13 @@ import MobileSwipeBack from "@/app/components/mobile-swipe-back";
 import { bodyZones } from "@/lib/body-zones";
 import { getSheetPath, hasMachineSheet } from "@/lib/machine-sheets";
 import type { Machine, MachineArea } from "@/lib/machines";
+
+function reelMovementCaption(note: string | undefined) {
+  if (!note) return "";
+  const splitAt = note.indexOf(". ");
+  if (splitAt === -1) return note;
+  return note.slice(splitAt + 2).trim();
+}
 
 type Props = {
   area: MachineArea;
@@ -52,6 +60,7 @@ export default function MachineDetailView({
   const reelEmbedSrc = reelUrl
     ? `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(reelUrl)}&show_text=false&width=267`
     : null;
+  const reelMovement = reelMovementCaption(machine.brandNote[0]);
 
   useEffect(() => {
     document.body.classList.toggle("menu-lock", menuOpen);
@@ -137,29 +146,44 @@ export default function MachineDetailView({
         </figure>
       </section>
 
-      {reelUrl && reelEmbedSrc ? (
-        <section className={styles.reel} aria-labelledby="machine-reel-heading">
-          <h2 id="machine-reel-heading">Guarda la macchina in azione</h2>
-          <div className={styles.reelFrame}>
-            <iframe
-              src={reelEmbedSrc}
-              title="Video HOIST RS-1201 ROC-IT"
-              width={267}
-              height={476}
-              loading="lazy"
-              allowFullScreen
-              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-              scrolling="no"
-              style={{ border: "none" }}
-            />
-          </div>
-          <a className={styles.reelLink} href={reelUrl} target="_blank" rel="noopener">
-            Guarda il video su Facebook ↗
-          </a>
-        </section>
-      ) : null}
-
       <div className={styles.body}>
+        {reelUrl && reelEmbedSrc ? (
+          <section className={styles.reel} aria-labelledby="machine-reel-heading">
+            <div className={styles.reelGrid}>
+              <figure className={styles.reelFigure}>
+                <div className={styles.reelShell}>
+                  <div className={styles.reelStage}>
+                    <iframe
+                      src={reelEmbedSrc}
+                      title="Video HOIST RS-1201 ROC-IT"
+                      width={267}
+                      height={476}
+                      loading="lazy"
+                      allowFullScreen
+                      allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                      scrolling="no"
+                      style={{ border: "none" }}
+                    />
+                  </div>
+                </div>
+                <figcaption>Reel Facebook · {figcaption}</figcaption>
+              </figure>
+              <div className={styles.reelCopy}>
+                <small>Video · in sala</small>
+                <h2 id="machine-reel-heading">
+                  Guarda la macchina
+                  <br />
+                  <em>in azione.</em>
+                </h2>
+                <p>{machine.tagline}</p>
+                {reelMovement ? <p>{reelMovement}</p> : null}
+                <a className={styles.reelLink} href={reelUrl} target="_blank" rel="noopener">
+                  Guarda il video su Facebook <span>↗</span>
+                </a>
+              </div>
+            </div>
+          </section>
+        ) : null}
         <section className={styles.brandBlock}>
           <small>{brandKicker}</small>
           <h2>
@@ -181,6 +205,11 @@ export default function MachineDetailView({
           {machine.lead.map((paragraph) => (
             <p key={paragraph.slice(0, 48)}>{paragraph}</p>
           ))}
+          {machine.video?.motionLab ? (
+            <div className={styles.motionLab}>
+              <HoistRocItLab />
+            </div>
+          ) : null}
         </section>
         <section className={styles.qualityBlock}>
           <small>STANDARD REVENGE</small>

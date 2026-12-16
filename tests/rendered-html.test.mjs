@@ -52,7 +52,13 @@ test("renders the HOIST RS-1201 dorso sheet", async () => {
   assert.match(html, /157 kg/i);
   assert.match(html, /hoist-rs-1201-lat-pulldown\.webp/i);
   assert.doesNotMatch(html, /in arrivo/i);
-  assert.match(html, /Guarda la macchina in azione/);
+  assert.match(html, /Guarda la macchina[\s\S]{0,80}in azione/);
+  assert.match(html, /Video · in sala/);
+  assert.match(html, /Reel Facebook/);
+  assert.match(html, /Video · in sala[\s\S]{0,900}Seduta oscillante ROX[\s\S]{0,600}postazione oscilla verso un assetto neutro/);
+  const iframeAt = html.indexOf("plugins/video.php");
+  const brandAt = html.indexOf("PERCHÉ QUESTA");
+  assert.ok(iframeAt > -1 && brandAt > iframeAt);
   assert.match(html, /plugins\/video\.php\?href=https%3A%2F%2Fwww\.facebook\.com%2Freel%2F1542492231028091%2F/);
   assert.match(html, /show_text=false/);
   assert.match(html, /width=267/);
@@ -65,14 +71,24 @@ test("renders the HOIST RS-1201 dorso sheet", async () => {
   assert.match(html, /target="_blank"/);
   assert.match(html, /rel="noopener"/);
   assert.match(html, /Guarda il video su Facebook/);
+  assert.match(html, /REVENGE MOTION LAB/);
+  assert.match(html, /Laboratorio biomeccanico e guida video HOIST RS-1201/);
+  const howToAt = html.indexOf("COME SI USA");
+  const labAt = html.indexOf("REVENGE MOTION LAB");
+  const qualityAt = html.indexOf("QUALITÀ");
+  assert.ok(howToAt > -1 && labAt > howToAt && qualityAt > labAt);
 
   const other = await render("/macchine/dorso/lat-machine-precor");
   assert.equal(other.status, 200);
   const otherHtml = await other.text();
   assert.match(otherHtml, /Lat Machine/i);
   assert.doesNotMatch(otherHtml, /facebook\.com\/plugins\/video/);
-  assert.doesNotMatch(otherHtml, /Guarda la macchina in azione/);
+  assert.doesNotMatch(otherHtml, /Guarda la macchina/);
+  assert.doesNotMatch(otherHtml, /Video · in sala/);
+  assert.doesNotMatch(otherHtml, /Reel Facebook/);
   assert.doesNotMatch(otherHtml, /1542492231028091/);
+  assert.doesNotMatch(otherHtml, /REVENGE MOTION LAB/);
+  assert.doesNotMatch(otherHtml, /Laboratorio biomeccanico/);
 
   const index = await render("/macchine/dorso");
   assert.equal(index.status, 200);
@@ -91,6 +107,8 @@ test("renders core public routes", async () => {
     if (path === "/nuove-macchine") {
       assert.match(html, /RS-1201/i, path);
       assert.match(html, /hoist-rs-1201-guida-animata\.mp4/i, path);
+      assert.match(html, /REVENGE MOTION LAB/, path);
+      assert.match(html, /Laboratorio biomeccanico e guida video HOIST RS-1201/, path);
     }
   }
 });
