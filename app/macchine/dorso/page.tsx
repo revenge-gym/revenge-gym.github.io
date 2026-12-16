@@ -4,8 +4,8 @@ import { backMachines, backZone } from "@/lib/back-machines";
 import styles from "../machine-area.module.css";
 
 export const metadata: Metadata = {
-  title: "Allenamento Dorso | 10 macchine | Revenge Gym Ladispoli",
-  description: "Esplora le 10 postazioni per il dorso di Revenge Gym: trazioni, rematori, pullover, T-Bar, Precor, Life Fitness e Technogym, con schede complete.",
+  title: "Allenamento Dorso | 11 macchine | Revenge Gym Ladispoli",
+  description: "Esplora le 11 postazioni per il dorso di Revenge Gym: trazioni, rematori, pullover, T-Bar, Precor, Life Fitness, Technogym e HOIST RS-1201, con schede complete.",
   alternates: { canonical: "/macchine/dorso/" },
   openGraph: {
     title: "Allenamento Dorso | Revenge Gym",
@@ -24,7 +24,7 @@ export default function BackPage() {
       styles={styles}
       athleteSrc="/photos/athletes/dorso-athlete-hero.webp"
       athleteAlt="Atleta dedicato all’allenamento del dorso"
-      catalogIntro="Dieci postazioni per allenare il dorso da traiettorie diverse. Apri ogni scheda per scoprire funzione, muscoli coinvolti, impostazione, programmazione ed errori comuni."
+      catalogIntro="Undici postazioni per allenare il dorso da traiettorie diverse, inclusa la HOIST RS-1201 Lat Pulldown ROC-IT. Apri ogni scheda per scoprire funzione, muscoli coinvolti, impostazione, programmazione ed errori comuni."
       ctaEm="TIRARE CAMBIA TUTTO."
       ctaText="Vieni a Revenge Gym e costruisci la tua progressione dorso con lo staff."
     />

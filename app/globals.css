@@ -103,12 +103,12 @@ body.menu-lock { overflow:hidden; }
   color:#e8e8e8; white-space:nowrap; max-width:210px; overflow:hidden; text-overflow:ellipsis;
   font:700 12px/1.15 var(--font-inter),sans-serif; letter-spacing:.5px; text-transform:uppercase;
 }
-.machine-ticker-item.is-incoming {
+.machine-ticker-item.is-available {
   border-color:rgba(255,77,0,.62);
   background:linear-gradient(135deg,rgba(91,26,15,.46),#121212 72%);
   box-shadow:inset 0 0 0 1px rgba(255,77,0,.18);
 }
-.machine-ticker-item.is-incoming img {
+.machine-ticker-item.is-available img {
   background:radial-gradient(circle at 50% 45%,rgba(255,77,0,.22),#0a0a0a 74%);
 }
 @keyframes machineTicker {
