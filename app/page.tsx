@@ -85,7 +85,7 @@ const equipmentBrands = [
     intro: "Il marchio californiano pioniere della biomeccanica dinamica ROC-IT®, dove la seduta si muove in sincronia con il gesto atletico.",
     history: "Nata a San Diego nel 1977 dall’intuizione di Randall “Randy” T. Webber e Jeff Partrick al Coast Health Studio, HOIST Fitness aprì il primo stabilimento a Solana Beach nel 1980 e lanciò la prima linea professionale selectorized nel 1985. Tra il 2003 e il 2008 rivoluzionò il settore depositando i brevetti della linea ROC-IT® con tecnologia ROX™ (Ride Oriented Xercise): un sistema di leveraggi che fa oscillare dinamicamente il corpo durante la ripetizione per rispettare le articolazioni, attivare il core e replicare la naturalezza dei pesi liberi.",
     highlights: ["Tecnologia brevettata ROC-IT® / ROX™ a seduta oscillante", "Quasi 50 anni di ingegneria biomeccanica a San Diego, USA", "Linee commerciali selectorized e plate-loaded presenti in oltre 20.000 centri nel mondo", "Bracci controbilanciati e impugnature auto-allineanti"],
-    relevance: "A Revenge Gym è già attiva la ROC-IT RPL-5303 Incline Chest Press per il torace superiore, affiancata a fine dicembre dal nuovo arrivo per l’area dorso: la HOIST RS-1201 Lat Pulldown.",
+    relevance: "A Revenge Gym sono in sala la ROC-IT RPL-5303 Incline Chest Press per il torace superiore e, nell’area dorso, la HOIST RS-1201 Lat Pulldown.",
     source: "https://www.hoistfitness.com/pages/about", sourceLabel: "Storia ufficiale HOIST Fitness",
   },
   {
@@ -181,11 +181,11 @@ export default function Home() {
   const [relaxSound, setRelaxSound] = useState(false);
   const tickerMachines = [
     {
-      id: "hoist-lat-pulldown",
+      id: "hoist-rs-1201-lat-pulldown",
       name: "HOIST RS-1201 Lat Pulldown",
-      thumb: "/media/new-machines/hoist-rs-1201-lat-pulldown.webp",
-      href: "/nuove-macchine#hoist-lat-pulldown",
-      badge: "In arrivo Dic.",
+      thumb: "/photos/machines/dorso/thumbs/hoist-rs-1201-lat-pulldown.webp",
+      href: "/macchine/dorso/hoist-rs-1201-lat-pulldown",
+      badge: "Ora in sala",
     },
     ...legMachines.slice(0, 10).map((machine) => ({
       id: machine.id,
@@ -550,7 +550,7 @@ export default function Home() {
               <div className="nav-flyout-panel-inner">
                 <Link href="#attrezzatura" role="menuitem" onClick={() => { setMenuOpen(false); setNavFlyout(null); }}>Macchinari selezionati</Link>
                 <Link href="/nuove-macchine" role="menuitem" onClick={() => { setMenuOpen(false); setNavFlyout(null); }}>Nuove macchine</Link>
-                <Link href="/nuove-macchine#hoist-lat-pulldown" role="menuitem" className="nav-flyout-highlight" onClick={() => { setMenuOpen(false); setNavFlyout(null); }}>HOIST RS-1201 · In arrivo Dic.</Link>
+                <Link href="/macchine/dorso/hoist-rs-1201-lat-pulldown" role="menuitem" className="nav-flyout-highlight" onClick={() => { setMenuOpen(false); setNavFlyout(null); }}>HOIST RS-1201 · Ora in sala</Link>
               </div>
             </div>
           </div>
@@ -596,7 +596,7 @@ export default function Home() {
             const duplicate = index >= tickerMachines.length;
             return (
               <Link
-                className={`machine-ticker-item${machine.badge ? " is-incoming" : ""}`}
+                className={`machine-ticker-item${machine.badge ? " is-available" : ""}`}
                 key={`${machine.id}-${index}`}
                 href={machine.href}
                 aria-hidden={duplicate || undefined}
@@ -621,11 +621,11 @@ export default function Home() {
         </div>
         <div className="hero-shade"></div>
         <div className="hero-content">
-          <Link href="/nuove-macchine#hoist-lat-pulldown" className="hero-incoming-pill">
+          <Link href="/macchine/dorso/hoist-rs-1201-lat-pulldown" className="hero-incoming-pill">
             <span className="hero-incoming-dot" aria-hidden="true"></span>
-            <small>IN ARRIVO FINE DICEMBRE</small>
+            <small>ORA IN SALA</small>
             <strong>HOIST RS-1201 Lat Pulldown ROC-IT®</strong>
-            <span className="hero-incoming-cta">Motion Lab + Video ↗</span>
+            <span className="hero-incoming-cta">Scheda dorso ↗</span>
           </Link>
           <p className="eyebrow"><span></span> Sala pesi · Ladispoli</p>
           <h1>NON CERCARE<br/>SCUSE. <em>CREA</em><br/>LA TUA <em>RIVINCITA.</em></h1>
@@ -647,19 +647,19 @@ export default function Home() {
         <div className="hero-stats">
           <div><strong>9</strong><span>Brand professionali</span></div><div><strong>100%</strong><span>Allenamento</span></div><div><strong>1</strong><span>Grande gruppo</span></div>
         </div>
-        <a href="#prossimo-arrivo" className="scroll-cue" aria-label="Scorri alla sezione successiva">SCROLL <span>↓</span></a>
+        <a href="#ora-in-sala" className="scroll-cue" aria-label="Scorri alla sezione successiva">SCROLL <span>↓</span></a>
       </section>
 
-      <section className="section incoming-home-spotlight" id="prossimo-arrivo" aria-labelledby="incoming-home-title">
+      <section className="section incoming-home-spotlight" id="ora-in-sala" aria-labelledby="hoist-home-title">
         <div className="incoming-home-grid">
           <div className="incoming-home-copy reveal">
             <div className="incoming-home-badges">
-              <span className="incoming-home-live-pill"><i></i> IN ARRIVO · FINE DICEMBRE 2026</span>
-              <span className="incoming-home-sub-pill">AREA DORSO · BREVETTO USA ROC-IT®</span>
+              <span className="incoming-home-live-pill"><i></i> NUOVA · DISPONIBILE</span>
+              <span className="incoming-home-sub-pill">AREA DORSO · ORA IN SALA</span>
             </div>
-            <p className="eyebrow"><span></span> Nuovo innesto ufficiale · San Diego, California (dal 1977)</p>
-            <h2 id="incoming-home-title">IL DORSO CAMBIA<br/>ASSETTO: <em>HOIST RS-1201.</em></h2>
-            <p className="lead">La nuova Lat Pulldown selectorized della linea ROC-IT® entra a Revenge Gym a fine dicembre: la seduta bascula dinamicamente con te durante ogni trazione.</p>
+            <p className="eyebrow"><span></span> In sala · San Diego, California (dal 1977)</p>
+            <h2 id="hoist-home-title">IL DORSO CAMBIA<br/>ASSETTO: <em>HOIST RS-1201.</em></h2>
+            <p className="lead">La nuova Lat Pulldown selectorized della linea ROC-IT® è arrivata a Revenge Gym: la seduta bascula dinamicamente con te durante ogni trazione.</p>
             <p>Grazie al quadrilatero articolato brevettato ROX™ (Ride Oriented Xercise), mentre porti le impugnature verso le clavicole il sedile si inclina all’indietro di 25°: il busto trova la linea di trazione ideale senza inarcare la zona lombare, scaricando le spalle e massimizzando il reclutamento del gran dorsale.</p>
             <div className="incoming-home-specs" aria-label="Dati tecnici principali HOIST RS-1201">
               <div><strong>25°</strong><span>Escursione ROX™</span></div>
@@ -667,8 +667,8 @@ export default function Home() {
               <div><strong>330 kg</strong><span>Struttura USA</span></div>
             </div>
             <div className="incoming-home-actions">
-              <Link href="/nuove-macchine#hoist-lat-pulldown" className="button primary">Apri scheda + Motion Lab <span>↗</span></Link>
-              <Link href="/nuove-macchine" className="text-link">Tutti i 9 nuovi arrivi <span>→</span></Link>
+              <Link href="/macchine/dorso/hoist-rs-1201-lat-pulldown" className="button primary">Apri la scheda dorso <span>↗</span></Link>
+              <Link href="/nuove-macchine#hoist-lat-pulldown" className="text-link">Motion Lab e guida <span>→</span></Link>
             </div>
           </div>
 
@@ -699,10 +699,10 @@ export default function Home() {
                 <div className="incoming-home-cinema-bottom">
                   <div className="incoming-home-cutout">
                     <SiteImage
-                      src="/media/new-machines/hoist-rs-1201-lat-pulldown.webp"
+                      src="/photos/machines/dorso/thumbs/hoist-rs-1201-lat-pulldown.webp"
                       alt=""
-                      width={120}
-                      height={150}
+                      width={144}
+                      height={192}
                       loading="lazy"
                       decoding="async"
                     />
@@ -928,8 +928,8 @@ export default function Home() {
             <section className="brand-relevance"><small>PERCHÉ È IN REVENGE GYM</small><p>{activeBrand.relevance}</p></section>
             <div className="brand-drawer-links">
               {activeBrand.name === "HOIST" ? (
-                <Link className="button primary" href="/nuove-macchine#hoist-lat-pulldown" onClick={() => setActiveBrand(null)}>
-                  Scheda + Motion Lab RS-1201 <span>↗</span>
+                <Link className="button primary" href="/macchine/dorso/hoist-rs-1201-lat-pulldown" onClick={() => setActiveBrand(null)}>
+                  Scheda dorso RS-1201 <span>↗</span>
                 </Link>
               ) : null}
               <a className="brand-source" href={activeBrand.source} target="_blank" rel="noopener noreferrer">{activeBrand.sourceLabel} <span>↗</span></a>

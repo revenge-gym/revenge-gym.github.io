@@ -23,9 +23,12 @@ test("server-renders the Revenge Gym home page", async () => {
   assert.match(html, /<title>Revenge Gym/i);
   assert.match(html, /<meta[^>]+name="description"/i);
   assert.match(html, /<h1[^>]*>[\s\S]*RIVINCITA/i);
-  assert.match(html, /id="prossimo-arrivo"/i);
+  assert.match(html, /id="ora-in-sala"/i);
   assert.match(html, /HOIST RS-1201/i);
+  assert.match(html, /\/macchine\/dorso\/hoist-rs-1201-lat-pulldown/i);
   assert.match(html, /\/nuove-macchine\/?#hoist-lat-pulldown/i);
+  assert.doesNotMatch(html, /in arrivo/i);
+  assert.doesNotMatch(html, /fine dicembre/i);
   assert.match(html, /id="contatti"/i);
   assert.match(html, /by nello 2026/i);
   assert.doesNotMatch(html, /Visite uniche giornaliere/i);
@@ -38,6 +41,23 @@ test("keeps the stats page private", async () => {
   const html = await response.text();
   assert.match(html, /noindex/i);
   assert.match(html, /type="password"/i);
+});
+
+test("renders the HOIST RS-1201 dorso sheet", async () => {
+  const response = await render("/macchine/dorso/hoist-rs-1201-lat-pulldown");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /RS-1201 Lat Pulldown/i);
+  assert.match(html, /HOIST ROC-IT/i);
+  assert.match(html, /157 kg/i);
+  assert.match(html, /hoist-rs-1201-lat-pulldown\.webp/i);
+  assert.doesNotMatch(html, /in arrivo/i);
+
+  const index = await render("/macchine/dorso");
+  assert.equal(index.status, 200);
+  const indexHtml = await index.text();
+  assert.match(indexHtml, /href="\/macchine\/dorso\/hoist-rs-1201-lat-pulldown"/i);
+  assert.match(indexHtml, /RS-1201 Lat Pulldown/i);
 });
 
 test("renders core public routes", async () => {

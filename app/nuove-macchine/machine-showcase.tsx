@@ -19,7 +19,6 @@ type ShowcaseMachine = {
   brand: string;
   status: string;
   ready: boolean;
-  incoming?: boolean;
   image: string;
   alt: string;
 };
@@ -33,7 +32,7 @@ const machines: ShowcaseMachine[] = [
   { id: "incline-chest-press", number: "06", name: "Incline Chest Press", brand: "Hoist Fitness", status: "Disponibile", ready: true, image: "/media/new-machines/hoist-incline-chest-press.webp", alt: "Incline Chest Press Hoist ROC-IT nella sala Revenge Gym" },
   { id: "hip-thrust-sidea", number: "07", name: "Hip Thrust", brand: "Sidea", status: "Disponibile", ready: true, image: "/media/new-machines/sidea-hip-thrust.webp", alt: "Hip Thrust Sidea nella sala Revenge Gym" },
   { id: "super-vertical-leg-press", number: "08", name: "Super Vertical Leg Press", brand: "Panatta", status: "Disponibile", ready: true, image: "/photos/machines/gambe/super-vertical-leg-press-panatta.webp", alt: "Super Vertical Leg Press Panatta nella sala Revenge Gym" },
-  { id: "hoist-lat-pulldown", number: "09", name: "RS-1201 Lat Pulldown", brand: "Hoist Fitness", status: "In arrivo · Fine dicembre", ready: true, incoming: true, image: "/media/new-machines/hoist-rs-1201-lat-pulldown.webp", alt: "HOIST Fitness RS-1201 ROC-IT Lat Pulldown in arrivo a Revenge Gym" },
+  { id: "hoist-lat-pulldown", number: "09", name: "RS-1201 Lat Pulldown", brand: "Hoist Fitness", status: "Disponibile", ready: true, image: "/photos/machines/dorso/hoist-rs-1201-lat-pulldown.webp", alt: "HOIST Fitness RS-1201 ROC-IT Lat Pulldown nella sala Revenge Gym" },
 ];
 
 const primaryMuscles = ["Quadricipite femorale", "Grande gluteo", "Bicipite femorale", "Semitendinoso", "Semimembranoso"];
@@ -99,18 +98,18 @@ const hoistHistory = [
     "Il 3 novembre 2003 Webber, Bruce Hockridge e Jeffrey O. Meredith depositano il brevetto della RS-1201: un leveraggio sincronizzato che collega braccio di tirata e seduta per riprodurre l’arco naturale del busto nelle trazioni libere.",
   ],
   [
-    "FINE DIC. 2026",
-    "L’arrivo a Revenge Gym",
-    "Con oltre 20.000 installazioni nel mondo e la tecnologia ROX™ (Ride Oriented Xercise), la RS-1201 entra nell’area dorso di Ladispoli accanto alla sorella ROC-IT Incline Chest Press RPL-5303.",
+    "2026",
+    "È arrivata a Revenge Gym",
+    "Con oltre 20.000 installazioni nel mondo e la tecnologia ROX™ (Ride Oriented Xercise), la RS-1201 è in sala nell’area dorso di Ladispoli, accanto alla sorella ROC-IT Incline Chest Press RPL-5303.",
   ],
 ] as const;
 
 const brandTicker =
-  "ULTIMI ARRIVI · HOIST RS-1201 IN ARRIVO · LIFE FITNESS · PANATTA · GYMLECO · STAR TRAC · NAUTILUS · SIDEA · REVENGE · ";
+  "ULTIMI ARRIVI · HOIST RS-1201 IN SALA · LIFE FITNESS · PANATTA · GYMLECO · STAR TRAC · NAUTILUS · SIDEA · REVENGE · ";
 
 const arrivalPillars = [
-  ["08", "IN SALA", "Macchine nuove già installate e utilizzabili."],
-  ["01", "FINE DICEMBRE", "HOIST Fitness RS-1201 Lat Pulldown ROC-IT in arrivo per il dorso."],
+  ["09", "IN SALA", "Nove macchine nuove già installate e utilizzabili."],
+  ["01", "RS-1201", "HOIST Fitness Lat Pulldown ROC-IT disponibile nell’area dorso."],
   ["∞", "CATALOGO", "Il parco completo resta nel menu per gruppi muscolari."],
 ] as const;
 
@@ -302,7 +301,7 @@ export default function MachineShowcase() {
       <div className={styles.heroContent}>
         <p className={styles.eyebrow}><span></span> Ultimi arrivi · 2025–2026</p>
         <h1>PIÙ SCELTA.<br/><em>PIÙ FORZA.</em><br/>PIÙ <em>REVENGE.</em></h1>
-        <p>Non è il catalogo della palestra: è la vetrina degli ultimi arrivi. Otto macchine nuove già in sala e la <strong>HOIST Fitness RS-1201 Lat Pulldown ROC-IT®</strong> in arrivo a fine dicembre con guida animata e laboratorio interattivo.</p>
+        <p>Non è il catalogo della palestra: è la vetrina degli ultimi arrivi. Nove macchine nuove già in sala, inclusa la <strong>HOIST Fitness RS-1201 Lat Pulldown ROC-IT®</strong> con guida animata e laboratorio interattivo.</p>
         <div className={styles.heroActions}>
           <a
             href="#hoist-lat-pulldown"
@@ -312,7 +311,7 @@ export default function MachineShowcase() {
               focusMachine("hoist-lat-pulldown");
             }}
           >
-            Novità Fine Dicembre · RS-1201 <span>↓</span>
+            Ora in sala · RS-1201 <span>↓</span>
           </a>
           <a href="#machine-rail" className={styles.ghost}>
             Tutti gli ultimi arrivi <span>↓</span>
@@ -320,8 +319,8 @@ export default function MachineShowcase() {
         </div>
       </div>
       <div className={styles.heroStats}>
-        <div><strong>08</strong><span>Ultimi arrivi in sala</span></div>
-        <div><strong>01</strong><span>In arrivo · Fine Dic.</span></div>
+        <div><strong>09</strong><span>Nuove macchine in sala</span></div>
+        <div><strong>01</strong><span>Motion Lab RS-1201</span></div>
         <div><strong>09</strong><span>Schede tecniche</span></div>
       </div>
     </section>
@@ -339,8 +338,8 @@ export default function MachineShowcase() {
         <h2>NON UN CATALOGO.<br/><em>UNA VETRINA.</em></h2>
       </div>
       <div className={styles.arrivalCopy}>
-        <p className={styles.lead}>Revenge aggiorna la sala con marchi professionali, non con pezzi da riempire. Qui trovi ciò che è entrato di recente — e l’anteprima tecnica di ciò che sta per arrivare.</p>
-        <p>Il menu Per gruppi muscolari resta il percorso completo. Questa pagina racconta il momento: otto postazioni già attive in sala più la HOIST RS-1201 Lat Pulldown attesa per fine dicembre.</p>
+        <p className={styles.lead}>Revenge aggiorna la sala con marchi professionali, non con pezzi da riempire. Qui trovi ciò che è entrato di recente ed è già utilizzabile.</p>
+        <p>Il menu Per gruppi muscolari resta il percorso completo. Questa pagina racconta il momento: nove postazioni nuove in sala, inclusa la HOIST RS-1201 Lat Pulldown nell’area dorso.</p>
       </div>
       <div className={styles.pillars}>
         {arrivalPillars.map(([number, title, text]) => (
@@ -360,7 +359,7 @@ export default function MachineShowcase() {
             <a
               key={`${machine.id}-${index}`}
               href={`#${machine.id}`}
-              className={`${styles.railCard}${machine.incoming ? ` ${styles.railCardIncoming}` : ""}${activeMachine === machine.id ? ` ${styles.railCardActive}` : ""}`}
+              className={`${styles.railCard}${activeMachine === machine.id ? ` ${styles.railCardActive}` : ""}`}
               aria-label={`${machine.name} · ${machine.brand}`}
               onClick={(event) => {
                 event.preventDefault();
@@ -369,7 +368,7 @@ export default function MachineShowcase() {
             >
               <SiteImage src={machine.image} alt="" />
               <span>
-                <small>{machine.brand}{machine.incoming ? " · Fine dicembre" : ""}</small>
+                <small>{machine.brand}</small>
                 <b>{machine.name}</b>
               </span>
             </a>
@@ -386,7 +385,7 @@ export default function MachineShowcase() {
             key={machine.id}
             href={`#${machine.id}`}
             className={[
-              machine.incoming ? styles.incomingCardFeatured : "",
+              machine.id === "hoist-lat-pulldown" ? styles.incomingCardFeatured : "",
               activeMachine === machine.id ? styles.menuActive : "",
             ].filter(Boolean).join(" ") || undefined}
             onClick={(event) => {
@@ -395,13 +394,13 @@ export default function MachineShowcase() {
             }}
           >
             <SiteImage src={machine.image} alt="" />
-            {machine.incoming ? (
+            {machine.id === "hoist-lat-pulldown" ? (
               <>
                 <span>{machine.number}</span>
                 <div className={styles.incomingCardCopy}>
-                  <small>{machine.brand} · IN ARRIVO A FINE DICEMBRE</small>
+                  <small>{machine.brand} · ORA IN SALA</small>
                   <strong>{machine.name} ROC-IT®</strong>
-                  <p>La lat machine dinamica con tecnologia brevettata ROX™: guida video animata, simulatore interattivo e storia completa del modello.</p>
+                  <p>La lat machine dinamica con tecnologia brevettata ROX™ è in sala: guida video animata, simulatore interattivo e scheda nel gruppo dorso.</p>
                 </div>
                 <b className={styles.incomingCardCta}>Apri Motion Lab <span>↘</span></b>
               </>
@@ -684,41 +683,34 @@ export default function MachineShowcase() {
       </div>
     </article>
 
-    <section className={`${styles.incomingBanner} ${styles.reveal}`} aria-label="Prossimo arrivo fine dicembre">
+    <section className={`${styles.incomingBanner} ${styles.reveal}`} aria-label="Ora in sala">
       <div>
-        <p className={styles.eyebrow}><span></span> Prossimo arrivo · Fine dicembre 2026</p>
+        <p className={styles.eyebrow}><span></span> Ora in sala · Area dorso</p>
         <h2>LA LAT MACHINE<br/><em>CHE SI MUOVE CON TE.</em></h2>
-        <p>HOIST Fitness RS-1201 ROC-IT® Lat Pulldown: progettata a San Diego con sistema dinamico brevettato ROX™, maniglie auto-allineanti e pacco pesi da 157 kg. Arriva nell’area dorso di Revenge Gym a fine dicembre — ma puoi già studiarla e simularla qui sotto.</p>
+        <p>HOIST Fitness RS-1201 ROC-IT® Lat Pulldown: progettata a San Diego con sistema dinamico brevettato ROX™, maniglie auto-allineanti e pacco pesi da 157 kg. È arrivata nell’area dorso di Revenge Gym: puoi usarla in sala e studiarla qui sotto.</p>
         <div className={styles.arrivalMetaPills}>
-          <span><b>CONSEGNA</b> Fine dicembre 2026</span>
+          <span><b>STATO</b> Ora in sala</span>
           <span><b>TECNOLOGIA</b> ROC-IT® / ROX™</span>
           <span><b>BREVETTO</b> US 7,361,125 B2</span>
           <span><b>PACCO PESI</b> 157 kg (345 lb)</span>
         </div>
       </div>
-      <a
-        href="#hoist-lat-pulldown"
-        className={styles.primary}
-        onClick={(event) => {
-          event.preventDefault();
-          focusMachine("hoist-lat-pulldown");
-        }}
-      >
-        Apri il Motion Lab <span>↓</span>
-      </a>
+      <Link href="/macchine/dorso/hoist-rs-1201-lat-pulldown" className={styles.primary}>
+        Apri la scheda dorso <span>↗</span>
+      </Link>
     </section>
 
-    <article className={`${styles.profile} ${styles.panattaProfile} ${styles.incomingProfile} ${styles.reveal}`} id="hoist-lat-pulldown">
+    <article className={`${styles.profile} ${styles.panattaProfile} ${styles.reveal}`} id="hoist-lat-pulldown">
       <div className={styles.profileHero}>
         <div>
-          <span className={styles.pulseBadge}>09 · IN ARRIVO A FINE DICEMBRE · AREA DORSO</span>
+          <span className={styles.pulseBadge}>09 · ORA IN SALA · AREA DORSO</span>
           <small>HOIST FITNESS · ROC-IT® SELECTORIZED RS-1201</small>
           <h2>RS-1201<br/><em>LAT PULLDOWN.</em></h2>
           <p>Non una lat machine tradizionale: la seduta oscilla dinamicamente durante la trazione, unendo la libertà biomeccanica delle trazioni alla sbarra alla stabilità di una stazione professionale.</p>
         </div>
         <figure className={styles.productPhoto}>
-          <SiteImage src="/media/new-machines/hoist-rs-1201-lat-pulldown.webp" alt="HOIST Fitness RS-1201 ROC-IT Lat Pulldown in arrivo a Revenge Gym"/>
-          <figcaption>HOIST RS-1201 · linea ROC-IT® Selectorized · arrivo previsto fine dicembre</figcaption>
+          <SiteImage src="/photos/machines/dorso/hoist-rs-1201-lat-pulldown.webp" alt="HOIST Fitness RS-1201 ROC-IT Lat Pulldown nella sala Revenge Gym"/>
+          <figcaption>HOIST RS-1201 · linea ROC-IT® Selectorized · foto dalla sala</figcaption>
         </figure>
       </div>
       {mobileDetailsButton("hoist-lat-pulldown", "la HOIST RS-1201 Lat Pulldown")}
@@ -858,8 +850,9 @@ export default function MachineShowcase() {
         </section>
 
         <section className={styles.safety}>
-          <strong>IN ARRIVO · FONTI UFFICIALI</strong>
-          <p>Consegna prevista a Revenge Gym Ladispoli: fine dicembre 2026. Specifiche tecniche, avvertenze d’uso e dati costruttivi sono verificati sulla scheda ufficiale HOIST Fitness RS-1201 e sul brevetto US 7,361,125 B2; finitura telaio e selleria saranno confermate all’installazione in sala.</p>
+          <strong>IN SALA · FONTI UFFICIALI</strong>
+          <p>La macchina è installata e utilizzabile a Revenge Gym Ladispoli. Specifiche tecniche, avvertenze d’uso e dati costruttivi sono verificati sulla scheda ufficiale HOIST Fitness RS-1201 e sul brevetto US 7,361,125 B2.</p>
+          <p><Link href="/macchine/dorso/hoist-rs-1201-lat-pulldown">Scheda nel gruppo dorso <span>↗</span></Link></p>
           <div className={styles.safetyLinks}>
             <a href="https://www.hoistfitness.com/pages/rs-1201-lat-pulldown" target="_blank" rel="noreferrer">Scheda ufficiale HOIST <span>↗</span></a>
             <a href="https://www.youtube.com/watch?v=Gj9lVEstCVE" target="_blank" rel="noreferrer">Video YouTube HOIST <span>↗</span></a>
