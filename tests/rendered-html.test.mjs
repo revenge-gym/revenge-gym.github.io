@@ -52,6 +52,27 @@ test("renders the HOIST RS-1201 dorso sheet", async () => {
   assert.match(html, /157 kg/i);
   assert.match(html, /hoist-rs-1201-lat-pulldown\.webp/i);
   assert.doesNotMatch(html, /in arrivo/i);
+  assert.match(html, /Guarda la macchina in azione/);
+  assert.match(html, /plugins\/video\.php\?href=https%3A%2F%2Fwww\.facebook\.com%2Freel%2F1542492231028091%2F/);
+  assert.match(html, /show_text=false/);
+  assert.match(html, /width=267/);
+  assert.match(html, /title="Video HOIST RS-1201 ROC-IT"/);
+  assert.match(html, /loading="lazy"/);
+  assert.match(html, /scrolling="no"/);
+  assert.match(html, /allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"/);
+  assert.match(html, /allowfullscreen/i);
+  assert.match(html, /href="https:\/\/www\.facebook\.com\/reel\/1542492231028091\/"/);
+  assert.match(html, /target="_blank"/);
+  assert.match(html, /rel="noopener"/);
+  assert.match(html, /Guarda il video su Facebook/);
+
+  const other = await render("/macchine/dorso/lat-machine-precor");
+  assert.equal(other.status, 200);
+  const otherHtml = await other.text();
+  assert.match(otherHtml, /Lat Machine/i);
+  assert.doesNotMatch(otherHtml, /facebook\.com\/plugins\/video/);
+  assert.doesNotMatch(otherHtml, /Guarda la macchina in azione/);
+  assert.doesNotMatch(otherHtml, /1542492231028091/);
 
   const index = await render("/macchine/dorso");
   assert.equal(index.status, 200);

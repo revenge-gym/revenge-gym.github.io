@@ -48,6 +48,10 @@ export default function MachineDetailView({
     setZonesOpen(false);
     setMenuOpen(false);
   };
+  const reelUrl = machine.video?.facebookReel;
+  const reelEmbedSrc = reelUrl
+    ? `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(reelUrl)}&show_text=false&width=267`
+    : null;
 
   useEffect(() => {
     document.body.classList.toggle("menu-lock", menuOpen);
@@ -132,6 +136,28 @@ export default function MachineDetailView({
           <figcaption>{figcaption}</figcaption>
         </figure>
       </section>
+
+      {reelUrl && reelEmbedSrc ? (
+        <section className={styles.reel} aria-labelledby="machine-reel-heading">
+          <h2 id="machine-reel-heading">Guarda la macchina in azione</h2>
+          <div className={styles.reelFrame}>
+            <iframe
+              src={reelEmbedSrc}
+              title="Video HOIST RS-1201 ROC-IT"
+              width={267}
+              height={476}
+              loading="lazy"
+              allowFullScreen
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+              scrolling="no"
+              style={{ border: "none" }}
+            />
+          </div>
+          <a className={styles.reelLink} href={reelUrl} target="_blank" rel="noopener">
+            Guarda il video su Facebook ↗
+          </a>
+        </section>
+      ) : null}
 
       <div className={styles.body}>
         <section className={styles.brandBlock}>

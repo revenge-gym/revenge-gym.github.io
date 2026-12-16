@@ -200,3 +200,47 @@
 .photoNumber{position:absolute;z-index:3;top:-22px;left:-28px;color:var(--orange);font:900 clamp(60px,7vw,108px)/.75 var(--font-barlow);letter-spacing:-.06em;text-shadow:0 8px 30px rgba(0,0,0,.55);pointer-events:none}
 .heroPhoto figcaption{position:absolute;z-index:4;right:24px;bottom:21px;margin:0;color:rgba(255,255,255,.7);font-size:8px;letter-spacing:1.5px}
 @media(max-width:900px){.hero{grid-template-columns:1fr;gap:0}.heroPhoto{min-height:0;margin-top:48px;aspect-ratio:3/4}.heroPhoto img{height:100%;object-fit:cover}.photoNumber{top:-18px;left:-8px;font-size:72px}}
+
+.reel{
+  padding:48px 7vw 64px;
+  border-bottom:1px solid var(--line);
+}
+.reel h2{
+  margin:0 0 22px;
+  font-size:clamp(26px,2.8vw,42px);
+  line-height:.92;
+  letter-spacing:-.02em;
+}
+.reelFrame{
+  width:min(100%,360px);
+  aspect-ratio:9/16;
+  background:#050505;
+  overflow:hidden;
+  box-shadow:0 28px 70px rgba(0,0,0,.4);
+  border-bottom:4px solid var(--orange);
+}
+.reelFrame iframe{
+  display:block;
+  width:100%;
+  height:100%;
+  border:none;
+}
+.reelLink{
+  display:inline-block;
+  margin-top:16px;
+  color:var(--orange);
+  font:800 11px var(--font-inter);
+  letter-spacing:1.1px;
+  text-transform:uppercase;
+}
+.reelLink:hover{color:var(--orange-hot)}
+@media(max-width:900px){
+  .reel{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding-left:22px;
+    padding-right:22px;
+    text-align:center;
+  }
+}
