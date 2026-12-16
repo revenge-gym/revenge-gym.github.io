@@ -9,6 +9,6 @@
 :HL["/_next/static/media/89d6f6fb20766376-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/css/a748633ee458b4e5.css","style"]
 :HL["/_next/static/css/eb0909e827a96bd7.css","style"]
-:HL["/_next/static/css/5a4f4c5ea92a7241.css","style"]
+:HL["/_next/static/css/644dc66dd71b0157.css","style"]
 :HL["/photos/live/hero-sala-poster.webp","image",{"fetchPriority":"high"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"macchine","param":null,"prefetchHints":4192,"slots":{"children":{"name":"gambe","param":null,"prefetchHints":4192,"slots":{"children":{"name":"slug","param":{"type":"d","key":"smith-machine-hammer","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}}}},"staleTime":300,"buildId":"uZPhu1tFqnGzBchur80ph"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"macchine","param":null,"prefetchHints":4192,"slots":{"children":{"name":"gambe","param":null,"prefetchHints":4192,"slots":{"children":{"name":"slug","param":{"type":"d","key":"smith-machine-hammer","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}}}},"staleTime":300,"buildId":"pW6Ta27mJU0HfSpd_w58o"}

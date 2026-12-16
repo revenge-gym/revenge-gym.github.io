@@ -10,7 +10,7 @@ import styles from "./page.module.css";
 import MobileSwipeBack from "@/app/components/mobile-swipe-back";
 import { BoxingGloveIcon } from "@/app/components/boxing-glove-icon";
 import { bodyZones } from "@/lib/body-zones";
-import HoistRocItLab from "./hoist-roc-it-lab";
+import HoistRocItLab from "@/app/components/hoist-roc-it-lab";
 
 type ShowcaseMachine = {
   id: string;

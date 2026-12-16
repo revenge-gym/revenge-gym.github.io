@@ -2,7 +2,7 @@
 
 import SiteImage from "@/app/components/site-image";
 import { useEffect, useId, useRef, useState } from "react";
-import styles from "./page.module.css";
+import styles from "@/app/nuove-macchine/page.module.css";
 
 const YOUTUBE_ID = "Gj9lVEstCVE";
 const YOUTUBE_WATCH_URL = `https://www.youtube.com/watch?v=${YOUTUBE_ID}`;

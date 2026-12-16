@@ -20,6 +20,7 @@ export type Machine = {
   trainer: string;
   video?: {
     facebookReel: string;
+    motionLab?: boolean;
   };
 };
 
