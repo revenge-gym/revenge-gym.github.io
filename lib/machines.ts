@@ -18,6 +18,9 @@ export type Machine = {
   programming: string[];
   errors: string[];
   trainer: string;
+  video?: {
+    facebookReel: string;
+  };
 };
 
 export type MachineZone = {
